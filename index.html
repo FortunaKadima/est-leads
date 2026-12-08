@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>EST Leads</title>
+<style>
+  :root {
+    --bg: #f3f4f6; --card: #ffffff; --line: #e5e7eb; --line2: #f0f1f3;
+    --ink: #111827; --ink2: #374151; --muted: #6b7280; --faint: #9ca3af;
+    --hot: #047857; --hot-bg: #ecfdf5; --strong: #1d4ed8; --strong-bg: #eff6ff;
+    --bad: #b91c1c; --bad-bg: #fef2f2;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 20px 16px 60px; }
+  header { background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--ink); border-radius: 12px; padding: 20px; }
+  .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; color: var(--muted); }
+  h1 { font-size: 24px; margin: 6px 0 0; }
+  .sub { color: var(--muted); font-size: 14px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line2); }
+  .stat b { display: block; font-size: 22px; }
+  .stat span { font-size: 12px; color: var(--muted); }
+  .tabs { display: flex; gap: 6px; overflow-x: auto; margin: 18px 0 12px; padding-bottom: 2px; }
+  .tab { flex: none; border: 1px solid var(--line); background: var(--card); color: var(--ink2); border-radius: 999px; padding: 7px 14px; font: 600 13px inherit; font-family: inherit; cursor: pointer; }
+  .tab[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .tab .n { opacity: .6; margin-left: 4px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; margin-bottom: 12px; transition: opacity .25s; }
+  .card.rated { opacity: .75; }
+  .card, .top, .contact, .rate { min-width: 0; }
+  .title, .summary, .why { overflow-wrap: anywhere; }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .pill { font-size: 11px; font-weight: 700; letter-spacing: 1px; padding: 4px 9px; border-radius: 6px; }
+  .pill.hot { background: var(--hot-bg); color: var(--hot); }
+  .pill.strong { background: var(--strong-bg); color: var(--strong); }
+  .kind { font-size: 11px; font-weight: 700; letter-spacing: 1px; color: var(--muted); }
+  .title { font-size: 18px; font-weight: 700; line-height: 1.35; margin-top: 12px; }
+  .title a { color: inherit; text-decoration: none; }
+  .meta { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .summary { color: var(--ink2); margin-top: 10px; }
+  .why { color: var(--muted); font-size: 13px; margin-top: 6px; }
+  .why b { color: var(--ink2); }
+  .contact { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line2); font-size: 13px; }
+  .contact .who b { display: block; color: var(--ink); }
+  .contact .who .none { color: var(--faint); }
+  .btns { display: flex; gap: 6px; flex: none; }
+  .btn { display: inline-block; border-radius: 8px; padding: 8px 14px; font-weight: 700; font-size: 13px; text-decoration: none; border: 1px solid var(--ink); background: var(--ink); color: #fff; cursor: pointer; font-family: inherit; }
+  .btn.ghost { background: #fff; color: var(--ink); border-color: #d1d5db; }
+  .rate { margin-top: 12px; background: #f9fafb; border-radius: 8px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+  .rate .opts { display: flex; gap: 6px; flex-wrap: wrap; }
+  .vote { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 7px 12px; font: 700 13px inherit; font-family: inherit; cursor: pointer; }
+  .vote.up { color: var(--hot); border-color: #a7f3d0; }
+  .vote.mid { color: var(--muted); }
+  .vote.down { color: var(--bad); border-color: #fecaca; }
+  .vote:disabled { opacity: .5; cursor: wait; }
+  .done b.up { color: var(--hot); } .done b.mid { color: var(--muted); } .done b.down { color: var(--bad); }
+  .link { background: none; border: 0; color: var(--strong); font: 600 13px inherit; font-family: inherit; cursor: pointer; padding: 0; }
+  .reasons { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; width: 100%; }
+  .chip { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 5px 11px; font: 600 12px inherit; font-family: inherit; cursor: pointer; color: var(--ink2); }
+  .empty, .msg { text-align: center; color: var(--muted); padding: 40px 10px; }
+  .gate { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 24px; margin-top: 20px; }
+  .gate input { width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font: inherit; margin: 10px 0; }
+  @media (max-width: 480px) {
+    .contact { flex-direction: column; align-items: stretch; }
+    .btns .btn { flex: 1; text-align: center; }
+    .stats b { font-size: 20px; }
+    .rate { flex-direction: column; align-items: stretch; }
+    .rate .opts { flex-wrap: nowrap; }
+    .rate .vote { flex: 1; padding: 9px 4px; }
+    .rate.done { flex-direction: row; align-items: center; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">EXECUTIVE SERVICES &amp; TRANSPORTATION</div>
+    <h1>Leads</h1>
+    <div class="sub" id="sub">Loading&hellip;</div>
+    <div class="stats" id="stats" hidden></div>
+  </header>
+  <div class="tabs" id="tabs" role="toolbar" aria-label="Filter leads" hidden></div>
+  <main id="list"></main>
+</div>
+
+<script>
+const API = "https://godkomlmaftjecavtdkn.supabase.co/functions/v1/lead-vote";
+const VOTE_LABEL = {1: ["Good fit", "up"], 0: ["Maybe", "mid"], "-1": ["Not for us", "down"]};
+const REASONS = ["Too small", "Too far", "Not our kind of work", "In-house job", "Already covered", "Bad timing"];
+
+// The private link carries the key after "#k=". Keep it on this device so the plain URL works next time.
+function siteKey() {
+  const m = location.hash.match(/k=([a-f0-9]+)/i);
+  try {
+    if (m) { localStorage.setItem("est_key", m[1]); history.replaceState(null, "", location.pathname); return m[1]; }
+    return localStorage.getItem("est_key");
+  } catch { return m ? m[1] : null; }
+}
+const KEY = siteKey();
+let leads = [], filter = "all";
+
+const FILTERS = [
+  ["all", "All", () => true],
+  ["todo", "Not rated", l => l.my_vote === null],
+  ["hot", "Hot", l => l.score >= 80],
+  ["strong", "Strong", l => l.score < 80],
+  ["security", "Security", l => l.business !== "transportation"],
+  ["transport", "Transport", l => l.business === "transportation" || l.business === "both"],
+  ["rated", "Rated", l => l.my_vote !== null],
+];
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tel = p => "+1" + String(p).split("ext")[0].replace(/\D/g, "").slice(-10);
+const nice = d => d ? new Date(d + "T12:00:00").toLocaleDateString("en-US", {weekday: "short", month: "short", day: "numeric", year: "numeric"}) : "";
+const cleanTitle = t => { const p = String(t).split(" - "); while (p.length > 1 && /\b(security|shuttles?|transport\w*|staffing|demand)\b/i.test(p.at(-1))) p.pop(); return p.join(" - "); };
+
+function rateBlock(l) {
+  if (l.my_vote !== null) {
+    const [label, cls] = VOTE_LABEL[l.my_vote];
+    return `<div class="rate done"><span>You rated this: <b class="${cls}">${label}</b> &#10003;</span><button class="link" data-act="change" data-id="${l.id}">Change</button></div>`;
+  }
+  return `<div class="rate"><span>Is this a fit?</span><span class="opts">
+      <button class="vote up" data-act="vote" data-id="${l.id}" data-v="1">&#128077; Good fit</button>
+      <button class="vote mid" data-act="vote" data-id="${l.id}" data-v="0">Maybe</button>
+      <button class="vote down" data-act="vote" data-id="${l.id}" data-v="-1">&#128078; Not for us</button></span></div>`;
+}
+
+function card(l) {
+  const c = l.contact || {};
+  const hot = l.score >= 80;
+  const kind = l.business === "both" ? "SECURITY + TRANSPORT" : l.business === "transportation" ? "TRANSPORT" : "SECURITY";
+  const meta = [nice(l.event_date), l.bid_deadline ? "Due " + nice(l.bid_deadline) : "", [l.city, l.state].filter(Boolean).join(", ")].filter(Boolean).join(" &middot; ");
+  const name = (c.name || "").split(" (")[0];
+  let btns = "";
+  if (c.phone) btns += `<a class="btn" href="tel:${tel(c.phone)}">Call</a>`;
+  if (c.email) {
+    const o = l.outreach || {};
+    const q = o.subject ? `?subject=${encodeURIComponent(o.subject)}&body=${encodeURIComponent(o.body || "")}` : "";
+    btns += `<a class="btn" href="mailto:${esc(c.email)}${q}">Email</a>`;
+  }
+  if (l.url) btns += `<a class="btn ghost" href="${esc(l.url)}" target="_blank" rel="noopener">Details</a>`;
+  return `<article class="card${l.my_vote !== null ? " rated" : ""}" id="lead-${l.id}">
+    <div class="top"><span class="pill ${hot ? "hot" : "strong"}">${l.score} &middot; ${hot ? "HOT" : "STRONG"}</span><span class="kind">${kind}</span></div>
+    <div class="title">${l.url ? `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(cleanTitle(l.title))}</a>` : esc(cleanTitle(l.title))}</div>
+    ${meta ? `<div class="meta">${meta}</div>` : ""}
+    <div class="summary">${esc(l.summary)}</div>
+    ${l.why_bid ? `<div class="why"><b>Why:</b> ${esc(l.why_bid)}</div>` : ""}
+    <div class="contact"><div class="who">${name || c.phone || c.email ? `<b>${esc(name || "Contact")}</b>${esc(c.phone || c.email || "")}` : `<span class="none">No direct contact yet</span>`}</div><div class="btns">${btns}</div></div>
+    <div data-rate="${l.id}">${rateBlock(l)}</div>
+  </article>`;
+}
+
+function render() {
+  const f = FILTERS.find(x => x[0] === filter)[2];
+  const shown = leads.filter(f);
+  document.getElementById("tabs").innerHTML = FILTERS.map(([k, label, fn]) =>
+    `<button class="tab" aria-pressed="${k === filter}" data-f="${k}">${label}<span class="n">${leads.filter(fn).length}</span></button>`).join("");
+  document.getElementById("list").innerHTML = shown.length ? shown.map(card).join("") : `<div class="empty">Nothing here.</div>`;
+  const s = document.getElementById("stats");
+  s.hidden = false;
+  s.innerHTML = [[leads.length, "Leads"], [leads.filter(l => l.score >= 80).length, "Hot"],
+    [leads.filter(l => l.my_vote === null).length, "To rate"], [leads.filter(l => (l.contact || {}).phone || (l.contact || {}).email).length, "With contact"]]
+    .map(([n, t]) => `<div class="stat"><b>${n}</b><span>${t}</span></div>`).join("");
+}
+
+async function vote(id, v, reason) {
+  const r = await fetch(`${API}?action=vote`, {method: "POST", headers: {"content-type": "application/json", "x-site-key": KEY},
+    body: JSON.stringify({lead_id: id, vote: v, reason: reason || null})});
+  if (!r.ok) throw new Error("save failed");
+}
+
+document.addEventListener("click", async e => {
+  const t = e.target.closest("button"); if (!t) return;
+  if (t.dataset.f) { filter = t.dataset.f; render(); return; }
+  const id = Number(t.dataset.id), lead = leads.find(l => l.id === id);
+  const box = document.querySelector(`[data-rate="${id}"]`);
+  if (t.dataset.act === "change") { lead.my_vote = null; box.innerHTML = rateBlock(lead); return; }
+  if (t.dataset.act === "vote") {
+    const v = Number(t.dataset.v);
+    box.querySelectorAll("button").forEach(b => b.disabled = true);
+    try {
+      await vote(id, v);
+      lead.my_vote = v;
+      box.innerHTML = rateBlock(lead) + (v !== 1 ? `<div class="reasons" data-reasons="${id}">${REASONS.map(r => `<button class="chip" data-act="reason" data-id="${id}" data-v="${v}" data-r="${esc(r)}">${esc(r)}</button>`).join("")}</div>` : "");
+      document.getElementById("lead-" + id).classList.add("rated");
+      render_counts();
+    } catch { box.querySelectorAll("button").forEach(b => b.disabled = false); alert("Couldn't save that. Check your connection and try again."); }
+    return;
+  }
+  if (t.dataset.act === "reason") {
+    t.disabled = true;
+    try { await vote(id, Number(t.dataset.v), t.dataset.r); document.querySelector(`[data-reasons="${id}"]`).innerHTML = `<span style="font-size:12px;color:var(--muted)">Reason saved: ${esc(t.dataset.r)}</span>`; }
+    catch { t.disabled = false; }
+  }
+});
+
+function render_counts() {
+  // refresh tab counts and stats without redrawing cards (keeps the reason chips on screen)
+  document.querySelectorAll(".tab").forEach(b => { const fn = FILTERS.find(x => x[0] === b.dataset.f)[2]; b.querySelector(".n").textContent = leads.filter(fn).length; });
+  const s = document.querySelectorAll(".stat b"); if (s[2]) s[2].textContent = leads.filter(l => l.my_vote === null).length;
+}
+
+async function load() {
+  const sub = document.getElementById("sub");
+  if (!KEY) {
+    sub.textContent = "Private page";
+    document.getElementById("list").innerHTML = `<div class="gate"><b>Open this page from the link in your daily email.</b><div class="sub" style="margin-top:6px">Or paste your access key:</div><input id="k" placeholder="Access key" autocomplete="off"><button class="btn" id="go">Open</button></div>`;
+    document.getElementById("go").onclick = () => { location.hash = "k=" + document.getElementById("k").value.trim(); location.reload(); };
+    return;
+  }
+  try {
+    const r = await fetch(`${API}?action=leads`, {headers: {"x-site-key": KEY}});
+    if (r.status === 403) { try { localStorage.removeItem("est_key"); } catch {} sub.textContent = "This link has expired. Open the newest one from your email."; return; }
+    leads = await r.json();
+    sub.textContent = `Updated ${new Date().toLocaleDateString("en-US", {weekday: "long", month: "long", day: "numeric"})} · last 45 days, best first`;
+    document.getElementById("tabs").hidden = false;
+    render();
+  } catch { sub.textContent = "Couldn't load leads. Check your connection and refresh."; }
+}
+load();
+</script>
+</body>
+</html>
